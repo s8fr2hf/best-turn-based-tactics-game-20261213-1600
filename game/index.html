@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — Ashes of the Vale</title>
+<meta name="description" content="A three-chapter turn-based squad tactics game: terrain, abilities, combat previews and an enemy that thinks.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🔥 <span>Emberfall Tactics</span></div>
+    <div class="top-mid">
+      <div id="map-title">Chapter I — Ember Ford</div>
+      <div id="objective">🎯 Rout the ash-born raiders</div>
+    </div>
+    <div id="phase-label" class="phase player">▶ PLAYER PHASE</div>
+    <div class="top-stats">
+      <span id="turn-label">Turn 1</span>
+      <span id="score-label">Score 0</span>
+      <span id="seed-label">seed 1</span>
+    </div>
+    <div class="top-buttons">
+      <button id="btn-threat" title="Show every tile the enemy can strike next turn (T)">☠ Threat</button>
+      <button id="btn-sound" title="Toggle sound (M)">🔊 Sound</button>
+      <button id="btn-help" title="How to play (H)">? Help</button>
+      <button id="btn-restart" title="Restart this chapter">↻ Restart</button>
+      <button id="btn-end-turn" class="primary" title="End your turn (E)">End Turn ➤</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-column">
+      <div id="board-wrap">
+        <canvas id="board" width="756" height="540"></canvas>
+        <div id="banner" class="banner"></div>
+        <div id="preview" class="hidden"></div>
+      </div>
+      <div id="log" aria-live="polite"></div>
+    </section>
+
+    <aside id="sidebar">
+      <div id="turn-order"></div>
+      <div id="unit-card"></div>
+    </aside>
+  </main>
+
+  <footer id="hintbar">
+    <span>🖱 Click hero → blue tile to move → foe to preview → <b>Strike!</b></span>
+    <span><b>Tab</b> next hero · <b>Arrows/WASD</b> cursor · <b>Enter</b> confirm · <b>Esc</b> cancel · <b>E</b> end turn · <b>T</b> threat · <b>G</b> guard · <b>U</b> undo</span>
+  </footer>
+</div>
+
+<div id="overlay" class="hidden"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
